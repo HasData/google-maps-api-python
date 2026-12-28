@@ -1,3 +1,3 @@
-__all__ = ['ScrapeitCloudClient']
+__all__ = ['GoogleMapsAPI', 'ScrapeitCloudClient']
 
-from sc_google_maps_api.client import ScrapeitCloudClient
+from sc_google_maps_api.client import GoogleMapsAPI, ScrapeitCloudClient

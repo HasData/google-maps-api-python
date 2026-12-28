@@ -22,28 +22,20 @@ def _to_api_params(params: dict) -> dict:
     return result
 
 
-class ScrapeitCloudClient:
+class GoogleMapsAPI:
     api_url = "https://api.hasdata.com/scrape/google-maps/search"
 
     def __init__(self, api_key: str):
         self.api_key = api_key
 
-    def scrape(
-        self,
-        params: dict,
-        **kwargs
-    ) -> Response:
-        headers = {
-            "x-api-key": self.api_key
-        }
+    def scrape(self, params: dict, **kwargs) -> Response:
+        headers = {**default_headers, "x-api-key": self.api_key}
+        query = {**_to_api_params(params), "source": "python_sdk"}
 
-        headers.update(default_headers)
-        params["source"] = "python_sdk"
+        kwargs.setdefault("timeout", 300)
 
-        return request(
-            "GET",
-            self.api_url,
-            params=_to_api_params(params),
-            headers=headers,
-            **kwargs
-        )
+        return request("GET", self.api_url, params=query, headers=headers, **kwargs)
+
+
+# Old class name
+ScrapeitCloudClient = GoogleMapsAPI
